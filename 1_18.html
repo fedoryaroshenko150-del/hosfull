@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Химия окружающей среды — Интерактивные конспекты лекций (1–18)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #faf9f5;
+      --surface-low: #ffffff;
+      --surface: #f1efe8;
+      --surface-high: #e6e2d6;
+      --ink: #17181a;
+      --ink-muted: #56585c;
+      --rule: #17181a;
+      --border: #dedad0;
+      --accent: #1f4e5f;
+      --accent-soft: #e6eff2;
+      --gold: #f2b705;
+      --gold-soft: #f5e6c4;
+      --green: #205c43;
+      --green-soft: #e6f2ec;
+      --font-serif: 'Source Serif 4', Georgia, serif;
+      --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --radius: 0.375rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1.5px solid var(--rule);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .pill {
+      background: var(--gold);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.6rem;
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+    .meta {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.75rem;
+    }
+    .standfirst {
+      font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+      color: var(--accent);
+      font-weight: 500;
+      max-width: 68ch;
+      margin: 0 0 1.5rem;
+    }
+
+    /* Progress & Controls Panel */
+    .control-panel {
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: grid;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .progress-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .progress-track {
+      width: 180px;
+      height: 10px;
+      background: var(--surface-high);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 220ms ease;
+    }
+
+    .search-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 240px;
+      min-height: 44px;
+      padding: 0.5rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--background);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .search-input:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .filter-btn {
+      min-height: 40px;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--background);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+    .filter-btn:hover {
+      background: var(--surface);
+      border-color: var(--ink);
+    }
+    .filter-btn.is-active {
+      background: var(--ink);
+      color: var(--background);
+      border-color: var(--ink);
+    }
+
+    /* Section Header */
+    .section-group {
+      margin-bottom: 2.25rem;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 1.5px solid var(--rule);
+      padding-bottom: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* Lecture Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+      gap: 1rem;
+    }
+
+    .lecture-card {
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+    }
+    .lecture-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(23, 24, 26, 0.06);
+      border-color: var(--ink);
+    }
+    .lecture-card.is-done {
+      border-top-color: var(--green);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .lec-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+    }
+    .lec-theme {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--ink);
+    }
+    .card-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-open {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0.4rem 0.9rem;
+      background: var(--ink);
+      color: var(--background);
+      text-decoration: none;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color 120ms ease;
+    }
+    .btn-open:hover {
+      background: var(--accent);
+    }
+
+    .btn-done {
+      min-height: 40px;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-done.is-checked {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    /* Bonus Card */
+    .bonus-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--ink-muted);
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 1rem 0.85rem 3rem; }
+      .progress-track { width: 130px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="topbar">
+        <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+          <span class="pill">04.05.01 · Семестр 7</span>
+          <span class="meta">ХИМИЯ ОКРУЖАЮЩЕЙ СРЕДЫ</span>
+        </div>
+        <span class="meta">ЕДИНЫЙ ПОРТАЛ ЛЕКЦИЙ (GITHUB PAGES)</span>
+      </div>
+      <h1>Интерактивные конспекты лекций</h1>
+      <p class="standfirst">
+        Полный курс из 18 иллюстрированных лекций: переходите к нужному занятию, отмечайте пройденный материал и пользуйтесь быстрым поиском по темам.
+      </p>
+    </header>
+
+    <section class="control-panel" aria-label="Прогресс и фильтрация лекций">
+      <div class="progress-row">
+        <div class="progress-wrap">
+          <strong id="progress-label" style="font-family:var(--font-mono); font-size:0.9rem;">Изучено: 0 из 18 лекций</strong>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-bar"></div>
+          </div>
+        </div>
+        <button type="button" class="filter-btn" id="reset-btn" onclick="resetProgress(this)">Сбросить прогресс</button>
+      </div>
+
+      <div class="search-filter-row">
+        <label for="search-box" class="meta" style="position:absolute; width:1px; height:1px; overflow:hidden;">Поиск по лекциям</label>
+        <input id="search-box" class="search-input" type="search" placeholder="Поиск по теме, номеру или ключевому слову (например: озон, почва, Кларк)..." oninput="renderLectures()">
+      </div>
+
+      <div class="filter-pills" role="group" aria-label="Фильтр по разделам курса">
+        <button type="button" class="filter-btn is-active" data-sec="all" onclick="setSectionFilter('all', this)">Все (18)</button>
+        <button type="button" class="filter-btn" data-sec="1" onclick="setSectionFilter('1', this)">Раздел 1 · Введение и экология</button>
+        <button type="button" class="filter-btn" data-sec="2" onclick="setSectionFilter('2', this)">Раздел 2 · Биосфера</button>
+        <button type="button" class="filter-btn" data-sec="3" onclick="setSectionFilter('3', this)">Раздел 3 · Геосферы</button>
+        <button type="button" class="filter-btn" data-sec="4" onclick="setSectionFilter('4', this)">Раздел 4 · Циклы</button>
+        <button type="button" class="filter-btn" data-sec="5" onclick="setSectionFilter('5', this)">Раздел 5 · Оболочки и экология</button>
+      </div>
+    </section>
+
+    <main id="lectures-container"></main>
+
+    <div class="bonus-box">
+      <div>
+        <div class="meta" style="color:var(--ink); font-weight:600;">ДОПОЛНИТЕЛЬНО · ПРАКТИКА И САМОПРОВЕРКА</div>
+        <div style="font-family:var(--font-serif); font-size:1.15rem; font-weight:600; margin-top:0.2rem;">Интерактивная игра по курсу «Химия окружающей среды»</div>
+        <div style="font-size:0.88rem; color:var(--ink-muted);">Закрепите ключевые термины, реакции и факты всех 18 лекций в игровом формате.</div>
+      </div>
+      <a class="btn-open" href="ecochem_game.html">Открыть игру →</a>
+    </div>
+
+    <footer>
+      <strong>Как разместить в одном репозитории GitHub:</strong> загрузите этот файл как <code>index.html</code> в корень репозитория вместе с файлами <code>lecture_1.html</code> … <code>lecture_18.html</code> (и при желании <code>ecochem_game.html</code>) и включите GitHub Pages. Все ссылки используют относительные пути.
+    </footer>
+  </div>
+
+  <script>
+    const SECTIONS = [
+      { id: '1', title: 'Раздел 1. Введение и основы экологии' },
+      { id: '2', title: 'Раздел 2. Биосфера и экологические факторы' },
+      { id: '3', title: 'Раздел 3. Геосферы и геохимическая история Земли' },
+      { id: '4', title: 'Раздел 4. Геохимия элементов и биогеохимические циклы' },
+      { id: '5', title: 'Раздел 5. Химия оболочек Земли и глобальные проблемы' }
+    ];
+
+    const LECTURES = [
+      { n: 1, sec: '1', file: 'lecture_1.html', title: 'Введение в курс «Химия окружающей среды»', desc: 'Предмет, задачи, структура геосфер, ПДК, парниковый эффект и принципы зелёной химии.' },
+      { n: 2, sec: '1', file: 'lecture_2.html', title: 'Экология и химия окружающей среды', desc: 'Законы экологии Б. Коммонера, миграция и трансформация загрязнителей, стойкие органические загрязнители.' },
+      { n: 3, sec: '1', file: 'lecture_3.html', title: 'Экосистемы: структура, компоненты, классификация', desc: 'Продуценты, консументы, редуценты, пищевые цепи, экологические пирамиды и сукцессия.' },
+      { n: 4, sec: '2', file: 'lecture_4.html', title: 'Биосфера Земли и её главные составляющие', desc: 'Учение В. И. Вернадского, живое и биокосное вещество, границы биосферы и крупнейшие биомы.' },
+      { n: 5, sec: '2', file: 'lecture_5.html', title: 'Организм и среда. Экологические факторы', desc: 'Абиотические, биотические и антропогенные факторы, закон минимума Либиха, кривая толерантности Шелфорда.' },
+      { n: 6, sec: '3', file: 'lecture_6.html', title: 'Коэволюция геосфер Земли', desc: 'Внутреннее строение и потоки вещества, кислородная катастрофа, гипотеза Геи и четыре эона.' },
+      { n: 7, sec: '3', file: 'lecture_7.html', title: 'Состав, строение, совместный генезис геосфер и биосферы', desc: 'Кларки коры, слои атмосферы, гидросфера, горизонты почв A/B/C и влияние pH.' },
+      { n: 8, sec: '3', file: 'lecture_8.html', title: 'Геохимическая история Земли', desc: 'Изотопное датирование (циркон), дифференциация и ряд Гольдшмидта, абиогенез, BIF и выветривание.' },
+      { n: 9, sec: '4', file: 'lecture_9.html', title: 'Распространённость химических элементов', desc: 'Кларки, сравнение природных резервуаров, коэффициент биофильности Kб и техногенное рассеяние.' },
+      { n: 10, sec: '4', file: 'lecture_10.html', title: 'Важнейшие биогенные химические элементы', desc: 'Макро- и микроэлементы, их биохимические функции, дефицит и токсичность при избытке.' },
+      { n: 11, sec: '4', file: 'lecture_11.html', title: 'Обмен веществом и энергией между экосистемами', desc: 'Потоки энергии, первичная продукция, миграция биогенов и сопряжение водных и наземных систем.' },
+      { n: 12, sec: '4', file: 'lecture_12.html', title: 'Неполная замкнутость биогеохимических циклов', desc: 'Циклы углерода, азота, фосфора и серы, захоронение осадков и антропогенный дисбаланс.' },
+      { n: 13, sec: '4', file: 'lecture_13.html', title: 'Эволюционный и революционный сценарии развития «Земли»', desc: 'Медленные геохимические сдвиги и быстрые биосферные кризисы, точки бифуркации.' },
+      { n: 14, sec: '5', file: 'lecture_14.html', title: 'Горючие ископаемые, генезис метана и уголь', desc: 'Происхождение нефти, угля и природного газа, метаногенез, углехимия и выбросы при сжигании.' },
+      { n: 15, sec: '5', file: 'lecture_15.html', title: 'Химия атмосферы', desc: 'Фотохимические реакции, радикал OH•, стратосферный озон, смог и кислотные осадки.' },
+      { n: 16, sec: '5', file: 'lecture_16.html', title: 'Химия гидросферы', desc: 'Состав природных вод, карбонатная буферная система, самоочищение водоёмов и эвтрофикация.' },
+      { n: 17, sec: '5', file: 'lecture_17.html', title: 'Химия литосферы и почв', desc: 'Почвенный поглощающий комплекс, кислотность, тяжёлые металлы, рекультивация и охрана почв.' },
+      { n: 18, sec: '5', file: 'lecture_18.html', title: 'Глобальные экологические проблемы и устойчивое развитие', desc: 'Изменение климата, утрата биоразнообразия, международные конвенции и зелёный переход.' }
+    ];
+
+    const STORAGE_KEY = 'ecochem_lectures_done_v1';
+    let currentSection = 'all';
+    let doneSet = new Set();
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) doneSet = new Set(arr);
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(doneSet)));
+      } catch (e) {}
+    }
+
+    function toggleDone(num) {
+      if (doneSet.has(num)) {
+        doneSet.delete(num);
+      } else {
+        doneSet.add(num);
+      }
+      saveProgress();
+      updateProgressUI();
+      renderLectures();
+    }
+
+    function updateProgressUI() {
+      const count = doneSet.size;
+      const pct = Math.round((count / LECTURES.length) * 100);
+      const label = document.getElementById('progress-label');
+      const bar = document.getElementById('progress-bar');
+      if (label) label.textContent = `Изучено: ${count} из ${LECTURES.length} лекций`;
+      if (bar) bar.style.width = `${pct}%`;
+    }
+
+    function setSectionFilter(sec, btn) {
+      currentSection = sec;
+      document.querySelectorAll('.filter-pills .filter-btn').forEach(b => b.classList.remove('is-active'));
+      if (btn) btn.classList.add('is-active');
+      renderLectures();
+    }
+
+    function resetProgress(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Нажмите ещё раз для сброса';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Сбросить прогресс';
+      doneSet.clear();
+      saveProgress();
+      updateProgressUI();
+      renderLectures();
+    }
+
+    function renderLectures() {
+      const container = document.getElementById('lectures-container');
+      const query = (document.getElementById('search-box').value || '').trim().toLowerCase();
+      if (!container) return;
+
+      const filtered = LECTURES.filter(lec => {
+        const matchSec = currentSection === 'all' || lec.sec === currentSection;
+        if (!matchSec) return false;
+        if (!query) return true;
+        const hay = `${lec.n} лекция ${lec.n} ${lec.title} ${lec.desc}`.toLowerCase();
+        return hay.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p style="margin:0 0 0.75rem;">По запросу «${query.replace(/</g, '&lt;')}» лекции не найдены.</p>
+            <button type="button" class="filter-btn" onclick="document.getElementById('search-box').value=''; setSectionFilter('all', document.querySelector('[data-sec=all]'))">Показать все 18 лекций</button>
+          </div>
+        `;
+        return;
+      }
+
+      const activeSections = SECTIONS.filter(s => filtered.some(l => l.sec === s.id));
+      container.innerHTML = activeSections.map(s => {
+        const items = filtered.filter(l => l.sec === s.id);
+        return `
+          <section class="section-group">
+            <div class="section-head">
+              <h2 class="section-title">${s.title}</h2>
+              <span class="meta">${items.length} ${items.length === 1 ? 'лекция' : (items.length < 5 ? 'лекции' : 'лекций')}</span>
+            </div>
+            <div class="cards-grid">
+              ${items.map(l => {
+                const isDone = doneSet.has(l.n);
+                return `
+                  <article class="lecture-card ${isDone ? 'is-done' : ''}">
+                    <div>
+                      <div class="card-top">
+                        <span class="lec-num">Лекция ${String(l.n).padStart(2, '0')}</span>
+                        <span class="lec-theme">${l.file}</span>
+                      </div>
+                      <h3 class="card-title" style="margin-top:0.6rem;">${l.title}</h3>
+                      <p class="card-desc" style="margin-top:0.45rem;">${l.desc}</p>
+                    </div>
+                    <div class="card-actions">
+                      <a class="btn-open" href="${l.file}">Открыть лекцию →</a>
+                      <button type="button" class="btn-done ${isDone ? 'is-checked' : ''}" onclick="toggleDone(${l.n})">
+                        ${isDone ? '✓ Изучено' : 'Отметить'}
+                      </button>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      updateProgressUI();
+      renderLectures();
+    });
+  </script>
+</body>
+</html>
